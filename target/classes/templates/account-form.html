@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Nueva Cuenta</title>
+</head>
+<body>
+<h1>Crear Cuenta</h1>
+<form th:action="@{/accounts}" th:object="${product}" method="post">
+    <label>Tipo de cuenta (SAVINGS/CURRENT)</label>
+    <input type="text" th:field="*{accountType}"/>
+    <div th:if="${#fields.hasErrors('accountType')}" th:errors="*{accountType}"></div>
+    <br/>
+    <label>Saldo inicial</label>
+    <input type="number" step="0.01" th:field="*{balance}"/>
+    <div th:if="${#fields.hasErrors('balance')}" th:errors="*{balance}"></div>
+    <br/>
+    <label>Exenta GMF</label>
+    <input type="checkbox" th:field="*{gmfExempt}"/>
+    <br/>
+    <label>ID Cliente</label>
+    <input type="number" th:field="*{customerId}"/>
+    <div th:if="${#fields.hasErrors('customerId')}" th:errors="*{customerId}"></div>
+    <br/>
+    <button type="submit">Crear</button>
+  </form>
+</body>
+</html>
+
+

@@ -1,11 +1,9 @@
-package com.pruebatecnica.model;
+package com.pruebatecnica.entity;
 
 import com.pruebatecnica.enums.IdentificationType;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
+import jdk.jshell.Snippet;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -13,11 +11,16 @@ import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
 @Entity
+@Builder
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "customer")
-public class Customer extends BaseEntity {
+public class CustomerEntity extends BaseEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "identification_type")
@@ -29,15 +32,16 @@ public class Customer extends BaseEntity {
     @Column(name = "customer_name")
     private String customerName;
 
-    @Column(name = "customer_name")
+    @Column(name = "customer_surname")
     private String customerSurname;
 
     @Column(name = "customer_email", unique = true)
     private String customerEmail;
 
     @Column(name = "date_of_birth")
-    private LocalDate dateOfBirth;
+    private String dateOfBirth;
 
-    @OneToMany(mappedBy = "customer_id", cascade = CascadeType.ALL)
-    private List<Product> productList;
+    @OneToMany(mappedBy = "customerEntity", cascade = CascadeType.ALL)
+    private List<ProductEntity> productEntities;
+
 }

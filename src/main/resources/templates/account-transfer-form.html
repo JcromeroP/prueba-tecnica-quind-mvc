@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Transferir</title>
+</head>
+<body>
+<h1>Transferir dinero</h1>
+<form th:action="@{/accounts/transfer}" method="post">
+    <label>Cuenta origen</label>
+    <input type="text" name="accountOrigin"/>
+    <br/>
+    <label>Cuenta destino</label>
+    <input type="text" name="accountDestination"/>
+    <br/>
+    <label>Monto</label>
+    <input type="number" step="0.01" name="balance"/>
+    <br/>
+    <button type="submit">Transferir</button>
+  </form>
+</body>
+</html>
+
+

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Retirar</title>
+</head>
+<body>
+<h1>Retirar dinero</h1>
+<form th:action="@{/accounts/withdraw}" method="post">
+    <label>Número de cuenta</label>
+    <input type="text" name="accountNumber"/>
+    <br/>
+    <label>Monto</label>
+    <input type="number" step="0.01" name="balance"/>
+    <br/>
+    <button type="submit">Retirar</button>
+  </form>
+</body>
+</html>
+
+

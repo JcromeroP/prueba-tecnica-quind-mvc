@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Actualizar Estado Cuenta</title>
+</head>
+<body>
+<h1>Actualizar Estado</h1>
+<form th:action="@{/accounts/status}" th:object="${editStatus}" method="post">
+    <label>Número de cuenta</label>
+    <input type="text" th:field="*{accountNumber}"/>
+    <div th:if="${#fields.hasErrors('accountNumber')}" th:errors="*{accountNumber}"></div>
+    <br/>
+    <label>Estado (ACTIVE/INACTIVE/CANCELLED)</label>
+    <input type="text" th:field="*{accountState}"/>
+    <div th:if="${#fields.hasErrors('accountState')}" th:errors="*{accountState}"></div>
+    <br/>
+    <button type="submit">Actualizar</button>
+  </form>
+</body>
+</html>
+
+

@@ -1,4 +1,4 @@
-package com.pruebatecnica.model;
+package com.pruebatecnica.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
@@ -9,10 +9,6 @@ import java.time.LocalDateTime;
 @MappedSuperclass
 @Data
 public class BaseEntity implements Serializable {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     @Column(name = "date_created")
     private LocalDateTime dateCreated;

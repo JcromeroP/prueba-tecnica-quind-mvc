@@ -1,4 +1,4 @@
-package com.pruebatecnica.model;
+package com.pruebatecnica.entity;
 
 import com.pruebatecnica.enums.AccountState;
 import com.pruebatecnica.enums.AccountType;
@@ -14,7 +14,11 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @NoArgsConstructor
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Product extends BaseEntity{
+public class ProductEntity extends BaseEntity{
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(name = "account_number", nullable = false, unique = true)
     private String accountNumber;
@@ -35,7 +39,6 @@ public class Product extends BaseEntity{
 
     @ManyToOne
     @JoinColumn(name = "customer_id", nullable = false)
-    private Customer customer;
-
+    private CustomerEntity customerEntity;
 
 }

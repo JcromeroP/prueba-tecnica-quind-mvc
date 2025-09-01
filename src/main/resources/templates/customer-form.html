@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Nuevo Cliente</title>
+</head>
+<body>
+<h1>Crear Cliente</h1>
+<form th:action="@{/customers}" th:object="${customer}" method="post">
+    <label>Tipo Identificación</label>
+    <input type="text" th:field="*{identificationTypeEnum}"/>
+    <div th:if="${#fields.hasErrors('identificationTypeEnum')}" th:errors="*{identificationTypeEnum}"></div>
+    <br/>
+    <label>Número Identificación</label>
+    <input type="text" th:field="*{identificationNumber}"/>
+    <div th:if="${#fields.hasErrors('identificationNumber')}" th:errors="*{identificationNumber}"></div>
+    <br/>
+    <label>Nombre</label>
+    <input type="text" th:field="*{customerName}"/>
+    <div th:if="${#fields.hasErrors('customerName')}" th:errors="*{customerName}"></div>
+    <br/>
+    <label>Apellido</label>
+    <input type="text" th:field="*{customerSurname}"/>
+    <div th:if="${#fields.hasErrors('customerSurname')}" th:errors="*{customerSurname}"></div>
+    <br/>
+    <label>Email</label>
+    <input type="email" th:field="*{customerEmail}"/>
+    <div th:if="${#fields.hasErrors('customerEmail')}" th:errors="*{customerEmail}"></div>
+    <br/>
+    <label>Fecha de Nacimiento (YYYY-MM-DD)</label>
+    <input type="text" th:field="*{dateOfBirth}"/>
+    <div th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}"></div>
+    <br/>
+    <button type="submit">Guardar</button>
+  </form>
+</body>
+</html>
+
+
