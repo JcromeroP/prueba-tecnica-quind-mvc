@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.pruebatecnica.service.impl.AccountServiceImplTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.175 s -- in com.pruebatecnica.service.impl.AccountServiceImplTest

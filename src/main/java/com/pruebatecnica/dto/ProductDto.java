@@ -3,13 +3,15 @@ package com.pruebatecnica.dto;
 import com.pruebatecnica.enums.AccountState;
 import com.pruebatecnica.enums.AccountType;
 import com.pruebatecnica.entity.BaseEntity;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 
 @Getter
 @Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class ProductDto extends BaseEntity {
 
     private String accountType;
@@ -19,4 +21,5 @@ public class ProductDto extends BaseEntity {
     private boolean gmfExempt;
     private Long customerId;
     private AccountType accountTypes;
+
 }
